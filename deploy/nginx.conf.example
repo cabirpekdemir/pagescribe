@@ -1,0 +1,10 @@
+# Inside the server { } block of your HTTPS site (e.g. after certbot).
+# The prefix must match BASE_PATH in the environment file.
+location /scribe/ {
+    proxy_pass http://127.0.0.1:5160;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;          # used for the sign-in rate limit
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 25m;                         # page photos from the phone app
+    proxy_read_timeout 120s;
+}

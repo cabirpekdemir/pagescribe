@@ -1,0 +1,23 @@
+# /etc/systemd/system/pagescribe.service
+#   sudo useradd --system --home /opt/pagescribe --shell /usr/sbin/nologin pagescribe
+#   sudo systemctl daemon-reload && sudo systemctl enable --now pagescribe
+[Unit]
+Description=PageScribe transcript editor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pagescribe
+WorkingDirectory=/opt/pagescribe
+EnvironmentFile=/etc/pagescribe.env
+ExecStart=/usr/bin/node /opt/pagescribe/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/pagescribe/data /opt/pagescribe/content
+
+[Install]
+WantedBy=multi-user.target

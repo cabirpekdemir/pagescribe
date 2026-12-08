@@ -1,0 +1,16 @@
+# Runtime data: transcript corrections, edit history, allow-list, device tokens, session secret, uploaded photos
+data/
+# Your own content (keep the demo in content/ or point CONTENT_DIR elsewhere)
+content/camera.apk
+# Android signing key: never commit, never lose (updates must be signed with the same key)
+android/signing.keystore
+android/signing.pass
+android/*.keystore
+android/*.jks
+android/build/
+# Local configuration
+.env
+*.env
+!.env.example
+.DS_Store
+node_modules/
