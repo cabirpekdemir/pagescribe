@@ -37,7 +37,7 @@ yapay zekâ modeliyle) basit bir metin biçiminde dökersiniz, davetliler sitede
 | --- | --- |
 | ![Dışa aktarma](docs/screenshots/export.png) | ![Telefon sayfası](docs/screenshots/phone-pairing.png) |
 
-<!-- YAPILACAK: Android uygulamasının ekran görüntüsü -->
+<p align="center"><img src="docs/screenshots/phone-camera.png" width="270" alt="Android kamera uygulaması"><br><em>Çekimden hemen sonra Android kamera uygulaması: netlik puanı, önizleme, yükleme sırası.</em></p>
 
 ## Bilgisayarda deneyin (2 dakika)
 

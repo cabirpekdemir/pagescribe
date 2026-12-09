@@ -36,7 +36,7 @@ See [docs/FORMAT.md](docs/FORMAT.md).
 | --- | --- |
 | ![Export](docs/screenshots/export.png) | ![Phone page](docs/screenshots/phone-pairing.png) |
 
-<!-- TODO: add a screenshot of the Android app -->
+<p align="center"><img src="docs/screenshots/phone-camera.png" width="270" alt="Android camera app"><br><em>The Android camera app right after a shot: sharpness score, preview, upload queue. It follows the phone's language (Turkish here).</em></p>
 
 ## Try it locally (2 minutes)
 
