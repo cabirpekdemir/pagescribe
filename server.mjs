@@ -97,6 +97,24 @@ Click the photo on the left to open it full size.<br>
     optPageNos: 'Show page numbers', optRange: 'Pages', optRangeAll: 'all', optRangeHelp: 'e.g. 1-20 or 5,8,12-14 (by order on the site)',
     download: 'Download', open: 'Open', printNow: 'Print / Save as PDF', noPhotos: 'There are no page photos to put in a PDF.',
     contents: 'Contents', illegibleShort: '[…]',
+    // AI transcription (bring your own key)
+    transcribe: 'Transcribe', aiSettings: 'AI settings', aiTitle: 'AI transcription',
+    aiIntro: 'PageScribe can send page photos to an AI service you choose, with <b>your own API key</b>. Each page is one request, billed by that service to your account. Nothing is sent until you press a Transcribe button.',
+    aiProvider: 'Service', aiModel: 'Model', aiModelHelp: 'Any model of this service that can read images. “Save and test” fills in the list.',
+    aiKey: 'API key', aiKeySaved: k => `A key is saved (${k}). Leave empty to keep it.`, aiKeyEnv: 'The key comes from the AI_API_KEY environment variable.',
+    aiKeyStored: 'Stored only on this server (data/ai.json, readable by the server alone) and sent only to the service above.',
+    aiBase: 'Base URL', aiBaseHelp: 'Only for “Other”: the address of an OpenAI-compatible API, e.g. http://127.0.0.1:11434/v1 for a local model.',
+    aiNotes: 'Extra instructions for the model (optional)', aiNotesHelp: 'e.g. “Turkish notebooks from the 1960s; keep the old spellings.”',
+    aiSave: 'Save', aiTest: 'Save and test the key', aiRemoveKey: 'Remove the key',
+    aiTestOk: n => `The key works: ${n} models available.`, aiTestFail: m => `Test failed: ${m}`,
+    aiNoKey: 'No API key yet. Add one in the AI settings first.', aiUsing: (p, m) => `Service: <b>${p}</b> · model: <b>${m}</b>`,
+    aiNoModel: 'Choose a model in the AI settings first.', aiDeclined: 'the model declined this page', aiEmpty: 'empty answer',
+    trIntro: 'Pages with a photo, by volume. A page that already has text is changed only with “Transcribe again”; the old text stays in the history.',
+    trAll: n => `Transcribe the ${n} pages without text`, trAllConfirm: n => `Send ${n} photos to the AI service? Each one is billed to your account.`,
+    trOne: 'Transcribe', trAgain: 'Transcribe again', trAgainConfirm: 'Replace the text of this page with a new AI reading? The old text stays in the history.',
+    trQueued: 'in the queue', trWorking: 'reading…', trDone: 'has text', trNone: 'no text yet', trError: m => `error: ${m}`,
+    trNoPhotos: 'No page photos yet. Pair the phone app on the Phone page, or put photos in content/pages/.', trVolume: n => `Volume ${n}`,
+    trQueue: n => `${n} pages waiting`, trClear: 'Clear the errors', trOpen: 'open',
   },
   tr: {
     illegible: 'okunamadı', illegibleMarker: 'okunamadı', unsure: 'Emin değilim',
@@ -140,6 +158,23 @@ Soldaki fotoğrafa tıklarsan büyük açılır.<br>
     optPageNos: 'Sayfa numaraları görünsün', optRange: 'Sayfalar', optRangeAll: 'hepsi', optRangeHelp: 'ör. 1-20 ya da 5,8,12-14 (sitedeki sıraya göre)',
     download: 'İndir', open: 'Aç', printNow: 'Yazdır / PDF olarak kaydet', noPhotos: 'PDF yapılacak sayfa fotoğrafı yok.',
     contents: 'İçindekiler', illegibleShort: '[…]',
+    transcribe: 'Yazıya dök', aiSettings: 'YZ ayarları', aiTitle: 'Yapay zekâyla yazıya dökme',
+    aiIntro: 'PageScribe sayfa fotoğraflarını seçtiğiniz yapay zekâ servisine <b>kendi API anahtarınızla</b> gönderebilir. Her sayfa bir istektir; ücretini servis sizin hesabınızdan alır. Siz “Yazıya dök” düğmesine basmadan hiçbir şey gönderilmez.',
+    aiProvider: 'Servis', aiModel: 'Model', aiModelHelp: 'Bu servisin görsel okuyabilen herhangi bir modeli. “Kaydet ve dene” listeyi doldurur.',
+    aiKey: 'API anahtarı', aiKeySaved: k => `Kayıtlı bir anahtar var (${k}). Boş bırakırsanız o kalır.`, aiKeyEnv: 'Anahtar AI_API_KEY ortam değişkeninden geliyor.',
+    aiKeyStored: 'Yalnız bu sunucuda saklanır (data/ai.json, yalnız sunucu okuyabilir) ve yalnız yukarıdaki servise gönderilir.',
+    aiBase: 'Adres (Base URL)', aiBaseHelp: 'Yalnız “Diğer” için: OpenAI uyumlu bir API adresi, ör. yerel model için http://127.0.0.1:11434/v1',
+    aiNotes: 'Modele ek talimat (isteğe bağlı)', aiNotesHelp: 'ör. “1960’lardan Türkçe defterler; eski yazımı koru.”',
+    aiSave: 'Kaydet', aiTest: 'Kaydet ve anahtarı dene', aiRemoveKey: 'Anahtarı sil',
+    aiTestOk: n => `Anahtar çalışıyor: ${n} model var.`, aiTestFail: m => `Deneme başarısız: ${m}`,
+    aiNoKey: 'Henüz API anahtarı yok. Önce YZ ayarlarından ekleyin.', aiUsing: (p, m) => `Servis: <b>${p}</b> · model: <b>${m}</b>`,
+    aiNoModel: 'Önce YZ ayarlarından bir model seçin.', aiDeclined: 'model bu sayfayı okumayı reddetti', aiEmpty: 'boş cevap',
+    trIntro: 'Fotoğrafı olan sayfalar, cilt cilt. Yazısı olan sayfa yalnız “Yeniden dök” ile değişir; eski metin geçmişte kalır.',
+    trAll: n => `Yazısı olmayan ${n} sayfayı dök`, trAllConfirm: n => `${n} fotoğraf YZ servisine gönderilsin mi? Her biri sizin hesabınızdan ücretlenir.`,
+    trOne: 'Yazıya dök', trAgain: 'Yeniden dök', trAgainConfirm: 'Bu sayfanın metni yeni bir YZ okumasıyla değiştirilsin mi? Eski metin geçmişte kalır.',
+    trQueued: 'sırada', trWorking: 'okunuyor…', trDone: 'yazısı var', trNone: 'henüz yazı yok', trError: m => `hata: ${m}`,
+    trNoPhotos: 'Henüz sayfa fotoğrafı yok. Telefon sayfasından uygulamayı bağlayın ya da fotoğrafları content/pages/ içine koyun.', trVolume: n => `Cilt ${n}`,
+    trQueue: n => `${n} sayfa bekliyor`, trClear: 'Hataları temizle', trOpen: 'aç',
   },
 };
 const T = STR[LANG];
@@ -284,6 +319,199 @@ function photoStatus() {
   const pages = new Set(l.map(f => Number(f.slice(1, 5))));
   return { volume, count: l.length, pages: pages.size, last: pages.size ? Math.max(...pages) : 0 };
 }
+// Newest phone photo of a page, or null. Used when content/pages/ has no photo for that page.
+function latestPhoto(vol, n) {
+  let l;
+  try { l = fs.readdirSync(path.join(PHOTOS, `vol${vol}`)); } catch { return null; }
+  const pre = `P${String(n).padStart(4, '0')}_`;
+  const f = l.filter(x => x.startsWith(pre) && x.endsWith('.jpg')).sort().pop();
+  return f ? path.join(PHOTOS, `vol${vol}`, f) : null;
+}
+function pagePhoto(vol, n) {
+  const f = path.join(CONTENT, vol === 1 ? `pages/p${n}.jpg` : `pages/v${vol}/p${n}.jpg`);
+  return fs.existsSync(f) ? f : latestPhoto(vol, n);
+}
+
+// ---------- AI transcription (bring your own key) ----------
+// The site owner picks a service and enters their own API key on the "AI settings" page. Nothing is
+// sent until an admin presses a Transcribe button; pages are read one at a time. Keys are kept in
+// data/ai.json (mode 0600), shown masked, and sent only to the chosen service.
+const AI_PROVIDERS = {
+  anthropic: { name: 'Anthropic (Claude)', base: env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com', model: 'claude-opus-5-5' },
+  openai: { name: 'OpenAI', base: env.OPENAI_BASE_URL || 'https://api.openai.com/v1', model: '' },
+  gemini: { name: 'Google Gemini', base: env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-flash-latest' },
+  openrouter: { name: 'OpenRouter', base: env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1', model: '' },
+  custom: { name: LANG === 'tr' ? 'Diğer (OpenAI uyumlu)' : 'Other (OpenAI-compatible)', base: '', model: '' },
+};
+const AI_F = path.join(DATA, 'ai.json');
+function aiStore() {
+  try { const s = JSON.parse(fs.readFileSync(AI_F, 'utf8')); s.p ||= {}; return s; } catch { return { p: {} }; }
+}
+const writeAiStore = s => atomicWrite(AI_F, JSON.stringify(s, null, 1), { mode: 0o600 });
+function aiConf() {
+  const s = aiStore();
+  const provider = AI_PROVIDERS[s.provider] ? s.provider : AI_PROVIDERS[env.AI_PROVIDER] ? env.AI_PROVIDER : 'anthropic';
+  const P = AI_PROVIDERS[provider], o = s.p[provider] || {};
+  const envKey = env.AI_API_KEY && (!env.AI_PROVIDER || env.AI_PROVIDER === provider) ? env.AI_API_KEY : '';
+  return {
+    provider, name: P.name, key: envKey || o.key || '', keyFromEnv: !!envKey,
+    model: o.model || (env.AI_PROVIDER === provider && env.AI_MODEL) || P.model,
+    base: String(provider === 'custom' ? (o.base || env.AI_BASE_URL || '') : P.base).replace(/\/+$/, ''),
+    notes: s.notes || '',
+  };
+}
+const maskKey = k => (k ? '••••' + k.slice(-4) : '');
+
+function aiPrompt(c) {
+  return `You are transcribing one photographed page (handwritten or printed) for PageScribe.
+Write exactly what is on the page, in its original language and spelling. Do not translate, correct, summarize or add anything.
+Output plain text only:
+- one line per paragraph (join the lines of a paragraph; do not keep the line breaks of the page)
+- a heading or title on its own line, starting with "# "
+- a word you are not sure about: put {?} right after it, e.g. word{?}
+- a word or passage you cannot read: [${T.illegibleMarker}]
+- if the photo is too blurry to read reliably, make the first line exactly !blurry and transcribe what you can
+- if the page is empty, output nothing
+No commentary, no notes, no code fences.` + (c.notes ? `\n\nNotes from the project owner:\n${c.notes}` : '');
+}
+// Model output -> page in the transcript format (same rules as transcript.txt).
+function aiToPage(txt) {
+  let lines = String(txt || '').replace(/^```[a-z]*$/gim, '').split('\n').map(s => s.trim()).filter(Boolean);
+  let blurry = false;
+  if (lines[0] && BLURRY_RE.test(lines[0]) && lines[0].length < 12) { blurry = true; lines = lines.slice(1); }
+  return { blurry, p: lines.map(s => { const h = /^#+\s+/.exec(s); return h ? { h: 1, m: s.slice(h[0].length) } : { m: s }; }) };
+}
+async function aiFetch(url, opts, ms = 300_000) {
+  const r = await fetch(url, { ...opts, signal: AbortSignal.timeout(ms) });
+  const txt = await r.text();
+  let j = null;
+  try { j = JSON.parse(txt); } catch {}
+  if (!r.ok) {
+    const e = j?.error, msg = typeof e === 'string' ? e : e?.message || j?.message || txt;
+    throw new Error(`HTTP ${r.status}: ${String(msg).replace(/\s+/g, ' ').slice(0, 300)}`);
+  }
+  if (!j) throw new Error(T.aiEmpty);
+  return j;
+}
+// Claude models that accept server-side refusal fallbacks (another model retries a declined page).
+const CLAUDE_FALLBACK = new Set(['claude-fable-5-2', 'claude-fable-5-1', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5']);
+async function aiRead(c, jpeg) {
+  const b64 = jpeg.toString('base64'), prompt = aiPrompt(c);
+  if (c.provider === 'anthropic') {
+    const headers = { 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' };
+    const body = {
+      model: c.model, max_tokens: 16000,
+      messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64 } },
+        { type: 'text', text: prompt },
+      ] }],
+    };
+    if (CLAUDE_FALLBACK.has(c.model)) { headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; body.fallbacks = 'default'; }
+    const j = await aiFetch(`${c.base}/v1/messages`, { method: 'POST', headers, body: JSON.stringify(body) });
+    if (j.stop_reason === 'refusal') throw new Error(T.aiDeclined);
+    return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n');
+  }
+  if (c.provider === 'gemini') {
+    const j = await aiFetch(`${c.base}/models/${encodeURIComponent(c.model)}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': c.key, 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: b64 } }, { text: prompt }] }] }),
+    });
+    const cand = j.candidates?.[0];
+    if (!cand) throw new Error(j.promptFeedback?.blockReason ? `${T.aiDeclined} (${j.promptFeedback.blockReason})` : T.aiEmpty);
+    return (cand.content?.parts || []).filter(x => typeof x.text === 'string' && !x.thought).map(x => x.text).join('');
+  }
+  // OpenAI, OpenRouter and any OpenAI-compatible API (chat completions with an image part)
+  const j = await aiFetch(`${c.base}/chat/completions`, {
+    method: 'POST', headers: { authorization: `Bearer ${c.key}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ model: c.model, messages: [{ role: 'user', content: [
+      { type: 'text', text: prompt },
+      { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${b64}` } },
+    ] }] }),
+  });
+  const m = j.choices?.[0]?.message;
+  if (m?.refusal) throw new Error(`${T.aiDeclined}: ${String(m.refusal).slice(0, 200)}`);
+  return typeof m?.content === 'string' ? m.content : Array.isArray(m?.content) ? m.content.map(x => x.text || '').join('') : '';
+}
+// "Save and test": list the models the key can use (also proves the key works).
+async function aiModels(c) {
+  if (c.provider === 'anthropic') {
+    const j = await aiFetch(`${c.base}/v1/models?limit=1000`, { headers: { 'x-api-key': c.key, 'anthropic-version': '2023-06-01' } }, 30_000);
+    return (j.data || []).map(m => m.id);
+  }
+  if (c.provider === 'gemini') {
+    const j = await aiFetch(`${c.base}/models?pageSize=1000`, { headers: { 'x-goog-api-key': c.key } }, 30_000);
+    return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+  }
+  const j = await aiFetch(`${c.base}/models`, { headers: { authorization: `Bearer ${c.key}` } }, 30_000);
+  return (j.data || []).map(m => m.id);
+}
+
+// Pages that can be transcribed: every page with a photo, in content/pages/ or from the phone.
+function photoPages() {
+  const m = new Map(), add = (vol, n) => m.set(`${vol}/${n}`, { vol, n });
+  for (const s of readText()) { const { vol, n } = pageParts(s.no); if (n) add(vol, n); }
+  let vols = [];
+  try { vols = fs.readdirSync(PHOTOS).map(x => /^vol(\d+)$/.exec(x)).filter(Boolean).map(x => Number(x[1])); } catch {}
+  for (const vol of vols) for (const f of fs.readdirSync(path.join(PHOTOS, `vol${vol}`))) if (/^P\d{4}_.*\.jpg$/.test(f)) add(vol, Number(f.slice(1, 5)));
+  return [...m.values()].filter(x => pagePhoto(x.vol, x.n)).sort((a, b) => a.vol - b.vol || a.n - b.n);
+}
+const pageNo = (vol, n) => (vol === 1 ? String(n) : `${vol}/${n}`);
+const findPage = (d, vol, n) => d.findIndex(s => { const q = pageParts(s.no); return q.vol === vol && q.n === n; });
+
+// One page at a time, in memory. State per page: queued / working / error (done pages drop out).
+const aiState = new Map();
+const aiQueue = [];
+let aiBusy = false;
+function aiEnqueue(items, e) {
+  for (const it of items) {
+    const k = `${it.vol}/${it.n}`, st = aiState.get(k);
+    if (st && st.s !== 'error') continue;
+    aiState.set(k, { s: 'queued' });
+    aiQueue.push({ ...it, e });
+  }
+  aiWork();
+}
+async function aiWork() {
+  if (aiBusy) return;
+  aiBusy = true;
+  try {
+    while (aiQueue.length) {
+      const it = aiQueue.shift(), k = `${it.vol}/${it.n}`;
+      aiState.set(k, { s: 'working' });
+      try {
+        const c = aiConf();
+        if (!c.key) throw new Error(T.aiNoKey);
+        if (!c.model || (c.provider === 'custom' && !c.base)) throw new Error(T.aiNoModel);
+        const f = pagePhoto(it.vol, it.n);
+        if (!f) throw new Error(T.notFound);
+        if (!it.again) { // never pay for a page that already has text
+          const d = readText(), i = findPage(d, it.vol, it.n);
+          if (i >= 0 && d[i].p.length) { aiState.delete(k); continue; }
+        }
+        const pg = aiToPage(await aiRead(c, fs.readFileSync(f)));
+        aiSavePage(it, pg, `${c.provider}/${c.model}`);
+        aiState.delete(k);
+      } catch (err) {
+        aiState.set(k, { s: 'error', m: String(err?.message || err).slice(0, 300) });
+      }
+    }
+  } finally { aiBusy = false; }
+}
+// Writes the AI reading into data/text.json. A page with text is replaced only on "again";
+// every write is logged in history.jsonl with the old text, like a correction.
+function aiSavePage(it, pg, by) {
+  const d = readText(), i = findPage(d, it.vol, it.n);
+  const s = i >= 0 ? d[i] : null;
+  if (s && s.p.length && !it.again) return false;
+  const old = s ? s.p.map(x => (x.h ? '# ' : '') + x.m).join('\n') : undefined;
+  if (s) { s.p = pg.p; s.blurry = pg.blurry; } else { d.push({ no: pageNo(it.vol, it.n), blurry: pg.blurry, p: pg.p }); d.sort(pageSort); }
+  writeText(d);
+  fs.appendFileSync(path.join(DATA, 'history.jsonl'), JSON.stringify({
+    t: new Date().toISOString(), e: it.e, page: s ? s.no : pageNo(it.vol, it.n), ai: by,
+    old: old || undefined, new: pg.p.map(x => (x.h ? '# ' : '') + x.m).join('\n'),
+  }) + '\n');
+  return true;
+}
 
 // ---------- Google sign-in ----------
 let gKeys = { m: new Map(), until: 0 };
@@ -337,8 +565,9 @@ function textHtml(m, keepMarks) {
   return esc(m).replace(/(\S+)\{\?\}/g, '<span class="sup">$1</span>').replace(ILLEGIBLE_RE, `<span class="yok">[${esc(T.illegible)}]</span>`);
 }
 function imageFile(no) {
+  const { vol, n } = pageParts(no);
   const f = path.join(CONTENT, pageImage(no));
-  return fs.existsSync(f) ? f : null;
+  return fs.existsSync(f) ? f : n ? latestPhoto(vol, n) : null;
 }
 const safeName = s => (String(s).normalize('NFKD').replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '') || 'transcript');
 const xmlEsc = s => esc(s).replace(/&#39;/g, '&apos;');
@@ -516,6 +745,12 @@ h3{text-align:center;letter-spacing:3px;font-weight:normal;font-size:17px;margin
 .list form.line input[type=email]{flex:1}
 .card{background:#fff;border:1px solid #e2d6c2;border-radius:14px;padding:16px 18px;margin:14px 0}.card h2{margin-top:0}.card p{margin:6px 0 10px;color:#5a4e42}
 .card label{display:block;margin:6px 0}.muted{color:#7a6a58;font-size:14px}
+.list select,.list textarea{font:inherit;padding:8px;border:1px solid #e2d6c2;border-radius:10px;background:#fff}
+.wide{display:block;box-sizing:border-box;width:100%;max-width:560px;margin-top:4px}
+.trow{display:flex;gap:12px;align-items:center;border-top:1px solid #e2d6c2;padding:8px 0}.trow img{width:48px;height:64px;object-fit:cover;border-radius:4px;background:#eee}
+.trow .st{flex:1}.trow .st.err{color:#8a3a2e}.trow .st.run{color:#7a5a00;font-weight:600}.trow form{margin:0}
+.ok{background:#e6f2dc;border:1px solid #b9d7a3;border-radius:10px;padding:10px 14px}.bad{background:#f6d6d0;border:1px solid #e3b0a6;border-radius:10px;padding:10px 14px}
+[hidden]{display:none!important}.list button:disabled{opacity:.45;cursor:not-allowed}.list .light{background:#e2d6c2;color:#2b2520}
 `;
 function shell(title, body) {
   return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -533,7 +768,7 @@ function toSource(e){let out='';e.childNodes.forEach(n=>{if(n.nodeType===3)out+=
 function tidy(e){e.querySelectorAll('.sup,.yok').forEach(s=>{if(!s.textContent.trim())s.remove();
  else if(s.classList.contains('yok')&&s.textContent.trim()!==T.illegible)s.replaceWith(document.createTextNode(s.textContent));});}
 const pending=new Map();let failed=false;
-async function save(e){const v={s:+e.dataset.s,i:+e.dataset.i,m:toSource(e),old:e.dataset.m};
+async function save(e){const v={s:+e.dataset.s,no:e.dataset.no,i:+e.dataset.i,m:toSource(e),old:e.dataset.m};
  if(v.m===v.old)return;
  statusEl.className='';statusEl.textContent=T.saving;
  try{const r=await fetch(BASE+'/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});
@@ -596,7 +831,7 @@ function mainPage(o) {
     const n = pageLabel(s.no);
     const img = `${BASE}/file/${pageImage(s.no)}`;
     const paras = s.p.map((x, i) => {
-      const attrs = `contenteditable="true" spellcheck="false" data-s="${si}" data-i="${i}" data-m="${esc(x.m)}"`;
+      const attrs = `contenteditable="true" spellcheck="false" data-s="${si}" data-no="${esc(s.no)}" data-i="${i}" data-m="${esc(x.m)}"`;
       return x.h ? `<h3 ${attrs}>${markHtml(x.m)}</h3>` : `<p ${attrs}>${markHtml(x.m)}</p>`;
     }).join('');
     return `<section class="page" id="s${si + 1}" data-n="${esc(n)}"><div class="two">
@@ -604,7 +839,7 @@ function mainPage(o) {
 <div class="text">${s.blurry ? `<div class="warn">${esc(T.blurry)}</div>` : ''}${paras}</div></div></section>`;
   }).join('');
   const cover = fs.existsSync(path.join(CONTENT, 'pages', 'cover.jpg')) ? `<img class="cover" src="${BASE}/file/pages/cover.jpg" alt="${esc(T.cover)}">` : '';
-  const admin = isAdmin(o) ? ` · <a href="${BASE}/people">${T.people}</a> · <a href="${BASE}/phone">${T.phone}</a>` : '';
+  const admin = isAdmin(o) ? ` · <a href="${BASE}/people">${T.people}</a> · <a href="${BASE}/phone">${T.phone}</a> · <a href="${BASE}/transcribe">${T.transcribe}</a>` : '';
   return shell(TITLE, `<header><span class="who">${esc(o.a || o.e)}${admin} · <a href="${BASE}/export">${T.export}</a>${LOCAL_DEV ? '' : ` · <a href="${BASE}/signout">${T.signOut}</a>`}</span>
 ${cover}<h1>${esc(TITLE)}</h1><div class="sub">${SUBTITLE ? esc(SUBTITLE) + ' — ' : ''}${T.pages(d.length)}</div>
 <div class="note">${T.howTo}</div></header>
@@ -650,6 +885,85 @@ ${allowed().map(e => `<form class="line" method="post" action="${BASE}/people"><
 ${ADMINS.includes(e) ? '' : `<input type="hidden" name="remove" value="${esc(e)}"><button style="background:#991b1b">${T.remove}</button>`}</form>`).join('')}
 <form class="line" method="post" action="${BASE}/people"><input name="add" type="email" placeholder="name@example.com" required><button>${T.add}</button></form></div>`);
 }
+const jsonScript = v => JSON.stringify(v).replace(/</g, '\\u003c');
+let aiTestResult = null; // shown once on the AI settings page after "Save and test"
+function aiPage() {
+  const s = aiStore(), c = aiConf();
+  const per = Object.fromEntries(Object.entries(AI_PROVIDERS).map(([k, P]) => {
+    const o = s.p[k] || {};
+    return [k, { model: o.model || P.model, mask: maskKey(o.key), models: o.models || [], base: o.base || '' }];
+  }));
+  const r = aiTestResult; aiTestResult = null;
+  return shell(`${T.aiSettings} · ${TITLE}`, `<div class="list"><p><a href="${BASE}/transcribe">← ${T.transcribe}</a></p><h1>${T.aiTitle}</h1>
+<p>${T.aiIntro}</p>
+${r ? `<p class="${r.ok ? 'ok' : 'bad'}">${esc(r.m)}</p>` : ''}
+<form class="card" method="post" action="${BASE}/ai" autocomplete="off">
+<label>${T.aiProvider}<select class="wide" name="provider" id="prov">${Object.entries(AI_PROVIDERS).map(([k, P]) => `<option value="${k}"${k === c.provider ? ' selected' : ''}>${esc(P.name)}</option>`).join('')}</select></label>
+<label>${T.aiKey}<input class="wide" type="password" name="key" id="key" autocomplete="new-password" spellcheck="false"${c.keyFromEnv ? ' disabled' : ''}></label>
+<p class="muted" id="keynote">${c.keyFromEnv ? T.aiKeyEnv : c.key ? esc(T.aiKeySaved(maskKey(c.key))) : ''}</p>
+<p class="muted">${T.aiKeyStored}</p>
+<label>${T.aiModel}<input class="wide" name="model" id="model" list="models" spellcheck="false" value="${esc(c.model)}"></label>
+<datalist id="models"></datalist><p class="muted">${T.aiModelHelp}</p>
+<label id="baserow">${T.aiBase}<input class="wide" name="base" id="base" spellcheck="false" placeholder="https://…/v1" value="${esc(per.custom.base)}"></label>
+<p class="muted" id="basehelp">${T.aiBaseHelp}</p>
+<label>${T.aiNotes}<textarea class="wide" name="notes" rows="3">${esc(c.notes)}</textarea></label>
+<p class="muted">${T.aiNotesHelp}</p>
+<button name="op" value="test">${T.aiTest}</button> <button class="light" name="op" value="save">${T.aiSave}</button>
+</form>
+<form method="post" action="${BASE}/ai" id="rmform"${c.key && !c.keyFromEnv ? '' : ' hidden'}><input type="hidden" name="op" value="removekey"><input type="hidden" name="provider" value="${c.provider}"><button style="background:#991b1b">${T.aiRemoveKey}</button></form>
+</div><script>
+const PER=${jsonScript(per)},SAVED=${jsonScript(T.aiKeySaved('§'))},ENV=${jsonScript(c.keyFromEnv)},CUR=${jsonScript(c.provider)};
+const prov=document.getElementById('prov'),model=document.getElementById('model'),dl=document.getElementById('models');
+function show(first){const p=PER[prov.value];if(!first)model.value=p.model;
+ dl.innerHTML='';p.models.forEach(function(m){const o=document.createElement('option');o.value=m;dl.appendChild(o);});
+ if(!ENV)document.getElementById('keynote').textContent=p.mask?SAVED.replace('§',p.mask):'';
+ document.getElementById('rmform').hidden=ENV||!p.mask||prov.value!==CUR;
+ const c=prov.value==='custom';document.getElementById('baserow').hidden=!c;document.getElementById('basehelp').hidden=!c;}
+prov.addEventListener('change',function(){show(false);});show(true);
+</script>`);
+}
+function transcribePage() {
+  const c = aiConf(), d = readText(), rows = photoPages();
+  const ready = !!c.key && !!c.model && (c.provider !== 'custom' || !!c.base);
+  const has = new Map(d.map((s, i) => { const q = pageParts(s.no); return [`${q.vol}/${q.n}`, { i, text: s.p.length > 0 }]; }));
+  const empty = rows.filter(x => !has.get(`${x.vol}/${x.n}`)?.text && !aiState.has(`${x.vol}/${x.n}`));
+  const stText = (k, h) => {
+    const st = aiState.get(k);
+    if (!st) return [h?.text ? T.trDone : T.trNone, ''];
+    if (st.s === 'error') return [T.trError(st.m), 'err'];
+    return [st.s === 'working' ? T.trWorking : T.trQueued, 'run'];
+  };
+  let lastVol = 0;
+  const list = rows.map(x => {
+    const k = `${x.vol}/${x.n}`, h = has.get(k), [txt, cls] = stText(k, h);
+    const vh = x.vol !== lastVol ? `<h2>${T.trVolume(x.vol)}</h2>` : '';
+    lastVol = x.vol;
+    const busy = aiState.has(k) && aiState.get(k).s !== 'error';
+    const btn = h?.text
+      ? `<input type="hidden" name="again" value="1"><button class="light" data-confirm="${esc(T.trAgainConfirm)}"${ready && !busy ? '' : ' disabled'}>${T.trAgain}</button>`
+      : `<button${ready && !busy ? '' : ' disabled'}>${T.trOne}</button>`;
+    return `${vh}<div class="trow" id="k${x.vol}-${x.n}" data-k="${k}"><a href="${BASE}/file/${pageImage(pageNo(x.vol, x.n))}" target="_blank"><img loading="lazy" src="${BASE}/file/${pageImage(pageNo(x.vol, x.n))}" alt=""></a>
+<span>${T.page} ${esc(pageNo(x.vol, x.n))}${h ? ` · <a href="${BASE}/#s${h.i + 1}">${T.trOpen}</a>` : ''}</span>
+<span class="st ${cls}">${esc(txt)}</span>
+<form method="post" action="${BASE}/transcribe"><input type="hidden" name="op" value="one"><input type="hidden" name="vol" value="${x.vol}"><input type="hidden" name="n" value="${x.n}">${btn}</form></div>`;
+  }).join('');
+  const waiting = [...aiState.values()].filter(x => x.s !== 'error').length, errors = [...aiState.values()].some(x => x.s === 'error');
+  return shell(`${T.transcribe} · ${TITLE}`, `<div class="list"><p><a href="${BASE}/">${T.back}</a></p><h1>${T.aiTitle}</h1>
+<p>${!c.key ? `<span class="bad" style="display:block">${T.aiNoKey}</span>` : !ready ? `<span class="bad" style="display:block">${T.aiNoModel}</span>` : T.aiUsing(esc(c.name), esc(c.model))} <a href="${BASE}/ai">${T.aiSettings} →</a></p>
+<p>${T.trIntro}</p>
+${empty.length ? `<form method="post" action="${BASE}/transcribe"><input type="hidden" name="op" value="all"><button data-confirm="${esc(T.trAllConfirm(empty.length))}"${ready ? '' : ' disabled'}>${T.trAll(empty.length)}</button></form>` : ''}
+<p id="queue" class="muted">${waiting ? T.trQueue(waiting) : ''}</p>
+${errors ? `<form method="post" action="${BASE}/transcribe"><input type="hidden" name="op" value="clear"><button class="light">${T.trClear}</button></form>` : ''}
+${list || `<p>${T.trNoPhotos}</p>`}
+</div><script>
+document.addEventListener('submit',function(ev){const b=ev.submitter||ev.target.querySelector('button');const m=b&&b.dataset.confirm;if(m&&!confirm(m))ev.preventDefault();});
+let was=${waiting};
+async function poll(){try{const j=await (await fetch(${jsonScript(BASE + '/transcribe/status')})).json();
+ if(j.waiting<was){location.reload();return;}was=j.waiting;}catch(e){}
+ if(was)setTimeout(poll,3000);}
+if(was)setTimeout(poll,3000);
+</script>`);
+}
 function exportPage() {
   const opts = (fmt, { marks = true, images = true, pageNos = true } = {}) => `
 ${marks ? `<label>${T.optMarks}: <select name="marks"><option value="clean">${T.optMarksClean}</option><option value="keep">${T.optMarksKeep}</option></select></label>` : ''}
@@ -685,8 +999,14 @@ figure{margin:0 0 1em;text-align:center}figure img{max-width:100%;max-height:60v
 // ---------- responses ----------
 const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 function sendFile(res, rel) {
-  const f = path.resolve(CONTENT, rel);
-  if (!f.startsWith(CONTENT + path.sep) || !TYPES[path.extname(f).toLowerCase()] || !fs.existsSync(f) || !fs.statSync(f).isFile()) return send(res, 404, T.notFound);
+  let f = path.resolve(CONTENT, rel);
+  if (!f.startsWith(CONTENT + path.sep) || !TYPES[path.extname(f).toLowerCase()]) return send(res, 404, T.notFound);
+  if (!fs.existsSync(f) || !fs.statSync(f).isFile()) {
+    // no photo in content/pages/: show the newest phone photo of that page, if any
+    const m = /^pages\/(?:v(\d+)\/)?p(\d+)\.jpg$/.exec(rel);
+    f = m && latestPhoto(Number(m[1] || 1), Number(m[2]));
+    if (!f) return send(res, 404, T.notFound);
+  }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f).toLowerCase()], 'Content-Length': fs.statSync(f).size, 'Cache-Control': 'private, max-age=3600', 'X-Robots-Tag': 'noindex' });
   fs.createReadStream(f).pipe(res);
 }
@@ -797,6 +1117,7 @@ http.createServer(async (req, res) => {
       if (!sameOrigin(req)) return sendJson(res, 403, { error: T.forbidden });
       const v = JSON.parse(await readBody(req) || '{}');
       const d = readText();
+      if (typeof v.no === 'string') v.s = d.findIndex(s => s.no === v.no); // pages may have been added meanwhile
       const x = d[v.s]?.p?.[v.i];
       const m = String(v.m ?? '').replace(/\s+/g, ' ').trim().slice(0, 20000);
       if (!x || typeof v.m !== 'string') return sendJson(res, 400, { error: T.paraNotFound });
@@ -827,6 +1148,59 @@ http.createServer(async (req, res) => {
         return send(res, 303, '', { Location: `${BASE}/phone` });
       }
       return send(res, 200, phonePage(pairing && pairing.x > Date.now() ? pairing.code : null));
+    }
+    if (p === '/ai' && isAdmin(o)) {
+      if (req.method === 'POST') {
+        if (!sameOrigin(req)) return send(res, 403, T.forbidden);
+        const f = new URLSearchParams(await readBody(req));
+        const s = aiStore(), prov = AI_PROVIDERS[f.get('provider')] ? f.get('provider') : 'anthropic';
+        const pv = (s.p[prov] ||= {});
+        if (f.get('op') === 'removekey') { delete pv.key; delete pv.models; }
+        else {
+          s.provider = prov;
+          pv.model = String(f.get('model') || '').trim().slice(0, 200);
+          const key = String(f.get('key') || '').trim();
+          if (key) { pv.key = key.slice(0, 1000); delete pv.models; }
+          if (prov === 'custom') { const b = String(f.get('base') || '').trim(); pv.base = /^https?:\/\/[^\s]+$/.test(b) ? b.slice(0, 300) : ''; }
+          s.notes = String(f.get('notes') || '').trim().slice(0, 4000);
+        }
+        writeAiStore(s);
+        if (f.get('op') === 'test') {
+          try {
+            const c = aiConf();
+            if (!c.key) throw new Error(T.aiNoKey);
+            const l = await aiModels(c);
+            const s2 = aiStore(); (s2.p[prov] ||= {}).models = l.slice(0, 500); writeAiStore(s2);
+            aiTestResult = { ok: true, m: T.aiTestOk(l.length) };
+          } catch (e) { aiTestResult = { ok: false, m: T.aiTestFail(e.message) }; }
+        }
+        return send(res, 303, '', { Location: `${BASE}/ai` });
+      }
+      return send(res, 200, aiPage());
+    }
+    if (p === '/transcribe/status' && isAdmin(o)) {
+      return sendJson(res, 200, { waiting: [...aiState.values()].filter(x => x.s !== 'error').length, state: Object.fromEntries(aiState) });
+    }
+    if (p === '/transcribe' && isAdmin(o)) {
+      if (req.method === 'POST') {
+        if (!sameOrigin(req)) return send(res, 403, T.forbidden);
+        const f = new URLSearchParams(await readBody(req));
+        let back = '';
+        if (f.get('op') === 'one') {
+          const vol = Number(f.get('vol')), n = Number(f.get('n'));
+          if (Number.isInteger(vol) && Number.isInteger(n) && vol >= 1 && n >= 1 && pagePhoto(vol, n)) {
+            aiEnqueue([{ vol, n, again: f.get('again') === '1' }], o.e);
+            back = `#k${vol}-${n}`;
+          }
+        }
+        if (f.get('op') === 'all') {
+          const d = readText();
+          aiEnqueue(photoPages().filter(x => { const i = findPage(d, x.vol, x.n); return i < 0 || !d[i].p.length; }).map(x => ({ ...x, again: false })), o.e);
+        }
+        if (f.get('op') === 'clear') for (const [k, v] of aiState) if (v.s === 'error') aiState.delete(k);
+        return send(res, 303, '', { Location: `${BASE}/transcribe${back}` });
+      }
+      return send(res, 200, transcribePage());
     }
     if (p === '/people' && isAdmin(o)) {
       if (req.method === 'POST') {

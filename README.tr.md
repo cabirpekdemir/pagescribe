@@ -26,11 +26,19 @@ kitaplar, mektuplar, hesap defterleri, arşiv kutuları.
   **metinden PDF için yazdırma görünümü** (tarayıcının "PDF olarak kaydet"i) ya da **düz metin**
   olarak indirin. Seçenekler: işaretler kalsın ya da kalksın, sayfa fotoğrafları eklensin, sayfa
   numaraları görünsün, sayfa aralığı.
+- **Kendi anahtarınızla yapay zekâ dökümü (isteğe bağlı).** Bir servis seçin — Anthropic (Claude),
+  OpenAI, Google Gemini, OpenRouter ya da yerel model dahil OpenAI uyumlu herhangi bir API —, kendi
+  API anahtarınızı yapıştırın ve tek sayfa için ya da yazısı olmayan bütün sayfalar için
+  **Yazıya dök**'e basın. Ücreti servise doğrudan siz ödersiniz; düğmeye basmadan hiçbir şey
+  gönderilmez. Ayarlar sitede **Yazıya dök → YZ ayarları** sayfasındadır (yalnız yöneticiler).
+  Anahtar yalnız sunucuda `data/ai.json` içinde (0600) saklanır, sayfada yalnız son dört hanesi
+  görünür ve yalnız seçtiğiniz servise gönderilir. Yazısı olan sayfa yalnız **Yeniden dök** ile
+  değişir, eski metin `history.jsonl`'de kalır.
 - **İsteğe bağlı bulut kopyası.** Küçük bir rclone betiği gelen fotoğrafları Google Drive'a ya da
   başka bir depolamaya kopyalar.
 
-PageScribe el yazısını kendisi okumaz: fotoğrafları malzemeye uygun yolla (elle, OCR ile ya da bir
-yapay zekâ modeliyle) basit bir metin biçiminde dökersiniz, davetliler sitede düzeltir. Biçim için
+Fotoğrafları kendiniz de (elle, OCR ile ya da başka bir araçla) basit bir metin biçiminde
+dökebilirsiniz; davetliler sitede her iki durumda da düzeltir. Biçim için
 [docs/FORMAT.md](docs/FORMAT.md) (İngilizce).
 
 | Dışa aktarma | Telefon bağlama |

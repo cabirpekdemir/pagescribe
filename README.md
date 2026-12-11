@@ -25,12 +25,16 @@ boxes.
 - **Export.** Download the corrected text as **EPUB** (e-book), **PDF of the page photos**, a
   **print view for a text PDF** (your browser's "Save as PDF"), or **plain text**. Options: keep or
   remove the unsure/illegible markers, include page photos, show page numbers, choose a page range.
+- **AI transcription with your own key (optional).** Pick a service — Anthropic (Claude), OpenAI,
+  Google Gemini, OpenRouter, or any OpenAI-compatible API, including a local model — paste your
+  own API key, and press **Transcribe** for one page or for every page without text. You pay the
+  service directly; nothing is sent until you press the button. See
+  [AI transcription](#5-ai-transcription-bring-your-own-key).
 - **Optional cloud copy.** A small rclone script copies uploaded photos to Google Drive or any other
   storage.
 
-PageScribe does not read handwriting by itself: you transcribe the photos however suits the
-material (by hand, OCR, or an AI model) in a simple text format, and people correct it on the site.
-See [docs/FORMAT.md](docs/FORMAT.md).
+You can also transcribe the photos yourself (by hand, with OCR, or with any tool) in a simple text
+format; people correct it on the site either way. See [docs/FORMAT.md](docs/FORMAT.md).
 
 | Export options | Phone pairing |
 | --- | --- |
@@ -99,10 +103,36 @@ IP (used for the sign-in rate limit) and allows 25 MB uploads for page photos.
 The server verifies Google's signed ID token itself (signature, audience, expiry, verified e-mail)
 and then uses its own signed session cookie. Removing someone from the list signs them out at once.
 
-### 5. Backups
+### 5. AI transcription (bring your own key)
+
+Open **Transcribe → AI settings** on the site (admins only):
+
+1. Choose a service: **Anthropic (Claude)**, **OpenAI**, **Google Gemini**, **OpenRouter**, or
+   **Other (OpenAI-compatible)** with its base URL — for example a local model served by Ollama
+   or LM Studio (`http://127.0.0.1:11434/v1`).
+2. Create an API key in that service's console, add credit there, and paste the key.
+3. Press **Save and test the key**: it checks the key and fills in the list of models. Pick a model
+   that can read images (defaults: `claude-opus-5-5` for Anthropic, `gemini-flash-latest` for
+   Gemini; for the others choose one from the list).
+4. Optionally add instructions for the model, e.g. the language and age of the material.
+
+Then, on **Transcribe**, press **Transcribe** next to a page or **Transcribe the N pages without
+text**. Pages are read one at a time, each as a single request billed to your key. The result goes
+into the site in the usual format (headings, `{?}` for unsure words, `[illegible]`), ready to be
+corrected. A page that already has text is never sent again unless you press **Transcribe again**;
+the old text stays in `history.jsonl`.
+
+The key is stored in `data/ai.json` (file mode 0600), is never shown back on the page (only its
+last four characters), and is sent only to the service you chose. Instead of the page you can set
+`AI_PROVIDER`, `AI_API_KEY` and `AI_MODEL` in the environment. With Claude models that support it,
+PageScribe turns on server-side refusal fallback, so a page declined by one model is retried by
+another inside the same request.
+
+### 6. Backups
 
 Back up `data/` — it holds every correction (`text.json`), the full edit history
-(`history.jsonl`), the allow-list and the paired phones. Photos uploaded by phones are in
+(`history.jsonl`), the allow-list, the paired phones and the AI settings (`ai.json`, which holds
+your API key: keep backups private). Photos uploaded by phones are in
 `data/photos/` unless you set `PHOTO_DIR`; [scripts/drive-sync.sh](scripts/drive-sync.sh) can
 copy them to cloud storage every few minutes.
 
